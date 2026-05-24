@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人简历 - 刘兆禄</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      font-size: 13px;
+      color: #222;
+      background: linear-gradient(135deg, #0d1b2a 0%, #1a3a5c 50%, #0d1b2a 100%);
+      min-height: 100vh;
+      padding: 40px 0;
+    }
+
+    /* ===== PAGE ===== */
+    .page {
+      width: 820px;
+      margin: 0 auto;
+      background: #fff;
+      box-shadow: 0 0 60px rgba(0,150,255,0.25), 0 0 120px rgba(0,80,200,0.1);
+      border-radius: 4px;
+      overflow: hidden;
+      animation: pageIn 0.8s ease both;
+    }
+
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(30px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      position: relative;
+      padding: 36px 40px 28px;
+      background: linear-gradient(135deg, #0d1b2a 0%, #1a3a5c 60%, #0d3060 100%);
+      overflow: hidden;
+    }
+
+    /* Particle canvas */
+    #particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-left h1 {
+      font-size: 36px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 14px;
+      text-shadow: 0 0 20px rgba(100,180,255,0.6);
+      animation: glowPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { text-shadow: 0 0 20px rgba(100,180,255,0.6); }
+      50%       { text-shadow: 0 0 40px rgba(100,180,255,1), 0 0 80px rgba(0,120,255,0.4); }
+    }
+
+    .header-left .subtitle {
+      margin-top: 8px;
+      color: rgba(255,255,255,0.55);
+      font-size: 12px;
+      letter-spacing: 6px;
+      animation: fadeSlideIn 1s 0.4s ease both;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateX(-20px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    .header-badge {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 4px;
+      padding: 10px 20px;
+      color: #7ec8ff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      backdrop-filter: blur(8px);
+      animation: fadeSlideIn 1s 0.6s ease both;
+      box-shadow: 0 0 16px rgba(0,120,255,0.2);
+    }
+
+    /* Animated gradient border on page */
+    .page::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #0066ff, #00cfff, #0066ff);
+      background-size: 200%;
+      animation: borderFlow 3s linear infinite;
+    }
+
+    @keyframes borderFlow {
+      0%   { background-position: 0% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    /* ===== SECTION TITLE ===== */
+    .section {
+      padding: 0 40px 22px;
+    }
+
+    .section-title {
+      position: relative;
+      margin: 24px -40px 16px;
+      padding: 6px 40px;
+      background: linear-gradient(90deg, #1a3a5c, #0d5090);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      overflow: hidden;
+    }
+
+    .section-title::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+      animation: shimmer 3s ease infinite;
+    }
+
+    @keyframes shimmer {
+      0%   { left: -100%; }
+      60%, 100% { left: 150%; }
+    }
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== BASIC INFO ===== */
+    .basic-info {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .basic-info-fields {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 24px;
+    }
+
+    .info-item {
+      font-size: 13px;
+      color: #333;
+      padding: 4px 8px;
+      border-radius: 3px;
+      transition: background 0.2s;
+    }
+    .info-item:hover { background: #f0f6ff; }
+
+    .info-label { color: #1a3a5c; font-weight: 600; margin-right: 4px; }
+
+    .basic-info-photo {
+      width: 90px;
+      height: 110px;
+      background: linear-gradient(135deg, #dce4ed, #c5d5e8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #888;
+      font-size: 12px;
+      flex-shrink: 0;
+      border: 2px solid #1a3a5c;
+      border-radius: 3px;
+      box-shadow: 0 4px 12px rgba(26,58,92,0.2);
+    }
+
+    /* ===== EDUCATION ===== */
+    .edu-row {
+      display: flex;
+      align-items: baseline;
+      margin-bottom: 8px;
+      padding: 6px 10px;
+      border-radius: 4px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .edu-row:hover { background: #f0f6ff; transform: translateX(4px); }
+
+    .edu-date { color: #1a3a5c; font-weight: 700; width: 160px; flex-shrink: 0; }
+    .edu-school { flex: 1; font-weight: 600; }
+    .edu-degree { text-align: right; color: #555; width: 200px; }
+
+    /* ===== WORK EXPERIENCE ===== */
+    .job {
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      border-left: 3px solid transparent;
+      border-radius: 0 6px 6px 0;
+      transition: border-color 0.3s, background 0.3s, box-shadow 0.3s, transform 0.3s;
+    }
+    .job:hover {
+      border-left-color: #1a3a5c;
+      background: #f5f9ff;
+      box-shadow: 0 4px 20px rgba(26,58,92,0.1);
+      transform: translateX(4px);
+    }
+
+    .job-header {
+      display: flex;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+    .job-date { color: #1a3a5c; font-weight: 700; width: 160px; flex-shrink: 0; }
+    .job-company { flex: 1; font-weight: 700; text-align: center; }
+    .job-title { font-weight: 700; color: #0d5090; width: 180px; text-align: right; }
+
+    .job ul { padding-left: 20px; list-style: none; }
+    .job li { margin-bottom: 4px; line-height: 1.75; color: #333; position: relative; padding-left: 12px; }
+    .job li::before { content: '◆'; position: absolute; left: 0; color: #1a3a5c; font-size: 7px; top: 5px; }
+
+    /* ===== STAT BADGES ===== */
+    .stat-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 8px 0 4px;
+    }
+    .stat-badge {
+      background: linear-gradient(135deg, #1a3a5c, #0d5090);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 8px rgba(26,58,92,0.3);
+      white-space: nowrap;
+    }
+
+    /* ===== PROJECT ===== */
+    .project {
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-left: 3px solid transparent;
+      border-radius: 0 6px 6px 0;
+      transition: border-color 0.3s, background 0.3s, box-shadow 0.3s, transform 0.3s;
+    }
+    .project:hover {
+      border-left-color: #0066cc;
+      background: #f5f9ff;
+      box-shadow: 0 4px 20px rgba(0,100,200,0.1);
+      transform: translateX(4px);
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .project-name { font-weight: 700; color: #1a3a5c; font-size: 13.5px; }
+    .project-role {
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #1a3a5c, #0066cc);
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+    }
+
+    .project ul { padding-left: 20px; list-style: none; }
+    .project li { margin-bottom: 4px; line-height: 1.75; color: #333; position: relative; padding-left: 12px; }
+    .project li::before { content: '◆'; position: absolute; left: 0; color: #0066cc; font-size: 7px; top: 5px; }
+
+    /* ===== TECH ITEM ===== */
+    .tech-item {
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      background: #f8faff;
+      border-radius: 6px;
+      border: 1px solid #dce8f5;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .tech-item:hover {
+      box-shadow: 0 6px 24px rgba(26,58,92,0.12);
+      transform: translateY(-2px);
+    }
+
+    .tech-item-title { font-weight: 700; color: #1a3a5c; margin-bottom: 6px; font-size: 13.5px; }
+    .tech-item ul { padding-left: 20px; list-style: none; }
+    .tech-item li { margin-bottom: 4px; line-height: 1.75; color: #333; position: relative; padding-left: 12px; }
+    .tech-item li::before { content: '◆'; position: absolute; left: 0; color: #1a3a5c; font-size: 7px; top: 5px; }
+
+    /* ===== TAG CLOUD ===== */
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .tag {
+      padding: 3px 10px;
+      border: 1px solid #1a3a5c;
+      color: #1a3a5c;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      transition: background 0.2s, color 0.2s;
+      cursor: default;
+    }
+    .tag:hover { background: #1a3a5c; color: #fff; }
+
+    /* ===== OTHER ===== */
+    .other-list { padding-left: 20px; list-style: none; }
+    .other-list li { margin-bottom: 8px; line-height: 1.75; color: #333; position: relative; padding-left: 12px; }
+    .other-list li::before { content: '◆'; position: absolute; left: 0; color: #1a3a5c; font-size: 7px; top: 5px; }
+
+    /* ===== DIVIDER ===== */
+    hr.divider {
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #c0d4ea, transparent);
+      margin: 12px 0;
+    }
+
+    /* ===== COUNTER NUMBERS ===== */
+    .num { font-weight: 900; color: #0d5090; }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: linear-gradient(90deg, #0d1b2a, #1a3a5c);
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      font-size: 11px;
+      padding: 14px;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+<div class="page" style="position:relative;">
+
+  <!-- HEADER -->
+  <div class="header">
+    <canvas id="particles"></canvas>
+    <div class="header-content">
+      <div class="header-left">
+        <h1>个&nbsp;人&nbsp;简&nbsp;历</h1>
+        <div class="subtitle">PERSONAL RESUME · 2026</div>
+      </div>
+      <div class="header-badge">专家工程师</div>
+    </div>
+  </div>
+
+  <!-- BASIC INFO -->
+  <div class="section reveal">
+    <div class="section-title">基本信息</div>
+    <div class="basic-info">
+      <div class="basic-info-fields">
+        <div class="info-item"><span class="info-label">姓　　名：</span>刘兆禄</div>
+        <div class="info-item"><span class="info-label">年　　龄：</span>32</div>
+        <div class="info-item"><span class="info-label">毕业院校：</span>北京化工大学</div>
+        <div class="info-item"><span class="info-label">学　　历：</span>硕士</div>
+        <div class="info-item"><span class="info-label">联系电话：</span>17600642366</div>
+        <div class="info-item"><span class="info-label">邮　　箱：</span>554725722@qq.com</div>
+        <div class="info-item"><span class="info-label">意向职位：</span>专家工程师</div>
+      </div>
+      <div class="basic-info-photo">照片</div>
+    </div>
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="section reveal">
+    <div class="section-title">教育背景</div>
+    <div class="edu-row">
+      <span class="edu-date">2016.09 - 2019.06</span>
+      <span class="edu-school">北京化工大学</span>
+      <span class="edu-degree">软件工程（硕士）</span>
+    </div>
+    <div class="edu-row">
+      <span class="edu-date">2012.09 - 2016.06</span>
+      <span class="edu-school">北京化工大学</span>
+      <span class="edu-degree">计算机科学与技术（本科）</span>
+    </div>
+  </div>
+
+  <!-- WORK EXPERIENCE -->
+  <div class="section reveal">
+    <div class="section-title">工作经验</div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-date">2025.08 - 至今</span>
+        <span class="job-company">滴滴出行 · 治理技术</span>
+        <span class="job-title">专家工程师（D8）</span>
+      </div>
+      <ul>
+        <li><strong>核心职责：</strong>治理技术服务端专家工程师，感知&amp;处置方向小组长，负责治理结果的执行和感知业务。</li>
+        <li><strong>负责场景：</strong>负责治理技术的通知书/处置中心的系统重构及业务 bp 工作。</li>
+        <li><strong>业务经验：</strong>出行方向的体验治理、用户感知等业务经验；深度参与治理技术的架构设计与落地。</li>
+      </ul>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-date">2022.04 - 2025.08</span>
+        <span class="job-company">淘天集团 · 淘宝直播</span>
+        <span class="job-title">专家工程师（P7）</span>
+      </div>
+      <ul>
+        <li><strong>核心职责：</strong>淘宝直播服务端专家工程师，权益方向小组长（带领 4 名同事），聚焦增长方向的<strong>权益与互动玩法</strong>业务。</li>
+        <li><strong>负责场景：</strong>淘宝直播平台任务玩法、互动营销、大促会场、营销托管。</li>
+        <li><strong>业务经验：</strong>具备丰富的<strong>直播电商、互动玩法、增长运营</strong>等业务研发经验；参与系统架构设计，负责性能调优、技术问题解决及系统稳定运行保障。</li>
+      </ul>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-date">2019.06 - 2022.04</span>
+        <span class="job-company">滴滴出行 · 治理技术（国际化）</span>
+        <span class="job-title">高级开发工程师（D6）</span>
+      </div>
+      <ul>
+        <li><strong>核心职责：</strong>参与滴滴国际化平台治理的需求设计、研发、迭代与维护，保障业务落地。</li>
+        <li><strong>负责场景：</strong>司乘行为规范、乘车体验优化、司乘安全相关业务。</li>
+        <li><strong>核心成果：</strong>多次参与公司核心项目并获内部奖励，申请并取得 1 项专利。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PROJECT EXPERIENCE -->
+  <div class="section reveal">
+    <div class="section-title">项目经验</div>
+
+    <div class="project">
+      <div class="project-header">
+        <span class="project-name">治理技术感知方向架构升级</span>
+        <span class="project-role">技术侧负责人</span>
+      </div>
+      <ul>
+        <li><strong>项目内容：</strong>针对感知方向历史技术债务堆积、研发效率低等问题，对开放平台、通知平台等系统进行架构升级。</li>
+        <li><strong>技术收益：</strong>系统复杂度从 <span class="num" data-target="18000" data-to="7000">18000</span> 降低到 <span class="num">7000</span>，千行 bug 率从 <span class="num">2</span> 降低到 <span class="num">0.6</span>；平均研发效率提升 <span class="num">2</span> 人。</li>
+        <li><strong>项目职责：</strong>负责感知方向整体技术侧架构方案的设计和落地。</li>
+      </ul>
+      <div class="stat-row">
+        <span class="stat-badge">复杂度 ↓ 61%</span>
+        <span class="stat-badge">bug率 ↓ 70%</span>
+        <span class="stat-badge">研发效率 ↑ 2人</span>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="project">
+      <div class="project-header">
+        <span class="project-name">淘宝直播权益策略中心</span>
+        <span class="project-role">技术侧负责人</span>
+      </div>
+      <ul>
+        <li><strong>项目内容：</strong>为提高权益投放 ROI 及统一权益对外输出，在业务层搭建权益策略中心。</li>
+        <li><strong>业务收益：</strong>赋能业务权益快速投放、精细化投放、赛马等能力。</li>
+        <li><strong>技术收益：</strong>从 0 到 1 搭建服务架构（投放/赛马/资源位快投），支撑业务快速迭代。</li>
+        <li><strong>项目职责：</strong>梳理拆解业务诉求，负责底层技术架构设计，跨团队协作，带领同事从 0 到 1 完成研发与维护。</li>
+      </ul>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="project">
+      <div class="project-header">
+        <span class="project-name">淘宝直播互动玩法</span>
+        <span class="project-role">技术侧负责人</span>
+      </div>
+      <ul>
+        <li><strong>项目内容：</strong>通过"任务玩法 + 红包/现金/低价商品激励"培养直播新用户心智，拉动次留与时长消费，结合商业化能力实现"自造血"，控制 ROI 并促进 GMV 增长。</li>
+        <li><strong>业务收益：</strong>用户直播间消费时长提升 <span class="num">7</span> 分钟，次留率提高 <span class="num">40</span> 个百分点，ROI 控制为 <span class="num">0.2</span> 元/UV。</li>
+        <li><strong>技术收益：</strong>抽象玩法承接/任务/权益兑换等原子能力，实现新增渠道承接、增减任务、奖励发放零开发。</li>
+        <li><strong>项目职责：</strong>对接业务需求，把控进度，决策技术架构；带领 2 名同事完成需求开发与维护。</li>
+      </ul>
+      <div class="stat-row">
+        <span class="stat-badge">时长 ↑ 7分钟</span>
+        <span class="stat-badge">次留率 ↑ 40pp</span>
+        <span class="stat-badge">ROI 0.2元/UV</span>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="project">
+      <div class="project-header">
+        <span class="project-name">订单取消专项治理</span>
+        <span class="project-role">专项负责人</span>
+      </div>
+      <ul>
+        <li><strong>项目内容：</strong>通过"FAQ 消息盒子、策略引擎、奖惩机制、工单自助"解决订单取消成本低、平台成交效率低等问题。</li>
+        <li><strong>业务收益：</strong>订单取消率降低 <span class="num">8</span>%，平台规则认可率提升 <span class="num">40</span>%，大幅提升司乘体验。</li>
+        <li><strong>项目职责：</strong>专项总负责人，统筹 10 人左右团队推进专项（含 1 项专利相关功能）。</li>
+      </ul>
+      <div class="stat-row">
+        <span class="stat-badge">取消率 ↓ 8%</span>
+        <span class="stat-badge">规则认可率 ↑ 40%</span>
+        <span class="stat-badge">1项专利</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TECH EXPERIENCE -->
+  <div class="section reveal">
+    <div class="section-title">技术经验</div>
+
+    <div class="tech-item">
+      <div class="tech-item-title">高并发下的数据一致性保障（小额打款与提现场景）</div>
+      <ul>
+        <li><strong>核心技术：</strong>两阶段提交 + 异步打款 + 定时补偿 + 离线对账。</li>
+        <li><strong>落地方案：</strong>「异步削峰」用户弹窗时采用异步打款降低并发压力；「一致性保障」通过两阶段提交 + 分布式定时补偿；「最终校验」每日天级离线对账机制。</li>
+      </ul>
+      <div class="tag-cloud">
+        <span class="tag">两阶段提交</span>
+        <span class="tag">异步削峰</span>
+        <span class="tag">定时补偿</span>
+        <span class="tag">离线对账</span>
+        <span class="tag">高并发</span>
+        <span class="tag">资金一致性</span>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="tech-item">
+      <div class="tech-item-title">技术架构抽象 &amp; 设计能力</div>
+      <ul>
+        <li><strong>核心技术：</strong>责任链模式 + 工厂模式 + 模版方法模式 + 观察者模式 + RPC + AOP + ELK。</li>
+        <li><strong>项目说明：</strong>落地基于责任链的开发框架，抽象封装 Redis/数据库/数据补全等原子能力，通过配置串联实现"零开发/轻开发上线业务需求"。</li>
+        <li><strong>技术细节：</strong>启动加载/观察者模式将流程配置存入工厂，调用时用模版方法按 DAG 编排原子模块；AOP + ELK 实现业务零侵入的降级/限流/监控。</li>
+      </ul>
+      <div class="tag-cloud">
+        <span class="tag">责任链</span>
+        <span class="tag">工厂模式</span>
+        <span class="tag">DAG编排</span>
+        <span class="tag">AOP</span>
+        <span class="tag">ELK</span>
+        <span class="tag">RPC</span>
+        <span class="tag">分布式</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- OTHER EXPERIENCE -->
+  <div class="section reveal">
+    <div class="section-title">其他经验</div>
+    <ul class="other-list">
+      <li><strong>项目管理：</strong>负责多个核心项目，具备需求拆解、跨团队协作、进度把控能力。</li>
+      <li><strong>团队管理：</strong>担任小组组长，管理 4 人团队；统筹 10 人专项团队，助力成员成长。</li>
+      <li><strong>业务 &amp; 技术积累：</strong>3 年国际化业务经验 + 3 年电商直播经验，熟悉直播电商业务逻辑；掌握分布式、高并发、资金一致性（高敏感场景）的落地方案。</li>
+    </ul>
+  </div>
+
+  <div class="footer">刘兆禄 · 专家工程师 · 2026</div>
+
+</div>
+
+<script>
+/* ===== PARTICLE CANVAS ===== */
+(function() {
+  const canvas = document.getElementById('particles');
+  const header = canvas.parentElement;
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width = header.offsetWidth;
+    canvas.height = header.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const DOTS = 55;
+  const dots = Array.from({ length: DOTS }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 1.8 + 0.4,
+    vx: (Math.random() - 0.5) * 0.4,
+    vy: (Math.random() - 0.5) * 0.4,
+    alpha: Math.random() * 0.5 + 0.2,
+  }));
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Draw connections
+    for (let i = 0; i < dots.length; i++) {
+      for (let j = i + 1; j < dots.length; j++) {
+        const dx = dots[i].x - dots[j].x;
+        const dy = dots[i].y - dots[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 100) {
+          ctx.beginPath();
+          ctx.moveTo(dots[i].x, dots[i].y);
+          ctx.lineTo(dots[j].x, dots[j].y);
+          ctx.strokeStyle = `rgba(100,180,255,${0.15 * (1 - dist / 100)})`;
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Draw dots
+    dots.forEach(d => {
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(150,210,255,${d.alpha})`;
+      ctx.fill();
+
+      d.x += d.vx;
+      d.y += d.vy;
+      if (d.x < 0 || d.x > canvas.width)  d.vx *= -1;
+      if (d.y < 0 || d.y > canvas.height) d.vy *= -1;
+    });
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ===== SCROLL REVEAL ===== */
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08 });
+reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
